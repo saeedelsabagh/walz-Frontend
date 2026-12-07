@@ -1,0 +1,10 @@
+walz-99.duckdns.org {
+	@backend path /api /api/* /uploads /uploads/*
+	handle @backend {
+		reverse_proxy walz-backend:8083
+	}
+
+	handle {
+		reverse_proxy walz-frontend:80
+	}
+}

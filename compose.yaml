@@ -1,0 +1,63 @@
+name: walz
+
+services:
+  frontend:
+    build: .
+    restart: unless-stopped
+    mem_limit: 64m
+    networks:
+      edge:
+        aliases: [walz-frontend]
+
+  backend:
+    build: ${WALZ_BACKEND_CONTEXT:-../walz-Backend}
+    restart: unless-stopped
+    mem_limit: 512m
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://database:3306/walz_store?allowPublicKeyRetrieval=true&sslMode=DISABLED&serverTimezone=UTC
+      DB_USERNAME: walz
+      DB_PASSWORD: ${WALZ_DB_PASSWORD:?Set WALZ_DB_PASSWORD}
+      WALZ_ADMIN_KEY: ${WALZ_ADMIN_KEY:?Set WALZ_ADMIN_KEY}
+      WALZ_UPLOAD_DIR: /app/uploads
+      JAVA_TOOL_OPTIONS: "-Xms64m -Xmx256m -XX:ActiveProcessorCount=2"
+      SPRING_JPA_SHOW_SQL: "false"
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
+    volumes:
+      - uploads:/app/uploads
+    networks:
+      edge:
+        aliases: [walz-backend]
+      data:
+
+  database:
+    image: mysql:8.4
+    restart: unless-stopped
+    mem_limit: 768m
+    command: ["--innodb-buffer-pool-size=128M"]
+    environment:
+      MYSQL_DATABASE: walz_store
+      MYSQL_USER: walz
+      MYSQL_PASSWORD: ${WALZ_DB_PASSWORD:?Set WALZ_DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${WALZ_DB_ROOT_PASSWORD:?Set WALZ_DB_ROOT_PASSWORD}
+    healthcheck:
+      test: [CMD-SHELL, 'MYSQL_PWD="$$MYSQL_PASSWORD" mysql -h 127.0.0.1 -u "$$MYSQL_USER" "$$MYSQL_DATABASE" -e "SELECT 1" >/dev/null']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    volumes:
+      - mysql:/var/lib/mysql
+    networks: [data]
+
+networks:
+  edge:
+    name: walz-edge
+  data:
+    internal: true
+
+volumes:
+  mysql:
+  uploads:
