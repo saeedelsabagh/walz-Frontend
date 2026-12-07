@@ -1,0 +1,26 @@
+{
+  "id": "/walz-admin",
+  "name": "WALZ Admin",
+  "short_name": "WALZ",
+  "description": "إدارة متجر WALZ وإشعاراته",
+  "lang": "ar",
+  "start_url": "/wz-b7638825aaf9721e089bd15884f76376761d0ed97b59452bf698b31cfba0d3a8",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#e4e8dc",
+  "theme_color": "#58665b",
+  "icons": [
+    {
+      "src": "/icons/walz-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/walz-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

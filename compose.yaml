@@ -22,6 +22,9 @@ services:
       DB_PASSWORD: ${WALZ_DB_PASSWORD:?Set WALZ_DB_PASSWORD}
       WALZ_ADMIN_KEY: ${WALZ_ADMIN_KEY:?Set WALZ_ADMIN_KEY}
       WALZ_UPLOAD_DIR: /app/uploads
+      WALZ_PUSH_PUBLIC_KEY: ${WALZ_PUSH_PUBLIC_KEY:-}
+      WALZ_PUSH_PRIVATE_KEY: ${WALZ_PUSH_PRIVATE_KEY:-}
+      WALZ_PUSH_SUBJECT: ${WALZ_PUSH_SUBJECT:-mailto:admin@example.invalid}
       JAVA_TOOL_OPTIONS: "-Xms64m -Xmx256m -XX:ActiveProcessorCount=2"
       SPRING_JPA_SHOW_SQL: "false"
       SERVER_FORWARD_HEADERS_STRATEGY: framework
@@ -60,4 +63,6 @@ networks:
 
 volumes:
   mysql:
+    name: walz_mysql
   uploads:
+    name: walz_uploads

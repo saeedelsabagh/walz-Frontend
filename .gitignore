@@ -6,6 +6,7 @@ dist/
 *.log
 .env
 .env.*
+*.push-tmp
 !.env.example
 ADMIN_ACCESS.local.md
 .DS_Store
